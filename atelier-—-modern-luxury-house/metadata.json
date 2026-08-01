@@ -1,0 +1,6 @@
+{
+  "name": "ATELIER — Modern Luxury House",
+  "description": "A next-generation enterprise e-commerce experience for luxury clothing, sneakers, perfumes, and bespoke accessories.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
