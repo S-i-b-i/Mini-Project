@@ -22,12 +22,14 @@ import { CheckoutPage } from './components/checkout/CheckoutPage';
 import { UserDashboard } from './components/dashboard/UserDashboard';
 import { WishlistPage } from './components/wishlist/WishlistPage';
 import { SupportPage } from './components/support/SupportPage';
+import { AIScanView } from './components/support/AIScanView';
 import { AuthPage } from './components/auth/AuthPage';
 import { AuthModal } from './components/auth/AuthModal';
 import { AdminDashboard } from './components/admin/AdminDashboard';
 import { QuickViewModal } from './components/common/QuickViewModal';
 import { Toast } from './components/common/Toast';
 import { LiveWaveBackground } from './components/common/LiveWaveBackground';
+import { SearchOverlay } from './components/layout/SearchOverlay';
 
 const MainContent: React.FC = () => {
   const { activeView } = useShop();
@@ -38,7 +40,7 @@ const MainContent: React.FC = () => {
       <LiveWaveBackground activeView={activeView} />
 
       {/* Top Bar & Navigation */}
-      <div className="relative z-10">
+      <div className="relative z-50">
         <AnnouncementBar />
         <Navbar />
       </div>
@@ -66,6 +68,7 @@ const MainContent: React.FC = () => {
         {activeView === 'dashboard' && <UserDashboard />}
         {activeView === 'wishlist' && <WishlistPage />}
         {activeView === 'support' && <SupportPage />}
+        {activeView === 'ai-scan' && <AIScanView />}
         {activeView === 'auth' && <AuthPage />}
         {activeView === 'admin' && <AdminDashboard />}
       </main>
@@ -74,6 +77,7 @@ const MainContent: React.FC = () => {
       <CartDrawer />
       <AuthModal />
       <QuickViewModal />
+      <SearchOverlay />
       <Toast />
 
       {/* Global Footer */}

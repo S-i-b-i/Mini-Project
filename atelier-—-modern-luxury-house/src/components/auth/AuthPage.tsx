@@ -33,6 +33,7 @@ export const AuthPage: React.FC<AuthPageProps> = ({
   const { login, setAuthModalOpen, showToast, navigateTo } = useShop();
 
   const [mode, setMode] = useState<AuthMode>(initialMode);
+  const [loginRole, setLoginRole] = useState<'customer' | 'admin'>('customer');
   
   // Form fields
   const [email, setEmail] = useState('');
@@ -139,11 +140,12 @@ export const AuthPage: React.FC<AuthPageProps> = ({
           setErrorMessage('Please enter a valid email address.');
           return;
         }
-        login(email);
-        showToast('Welcome Back', 'Successfully authenticated into ATELIER.', 'gold');
-        if (isModal) setAuthModalOpen(false);
-        if (onSuccess) onSuccess();
-        else navigateTo('dashboard');
+        login(email, loginRole);
+        if (onSuccess) {
+          onSuccess();
+        } else {
+          navigateTo(loginRole === 'admin' ? 'admin' : 'dashboard');
+        }
       } 
       else if (mode === 'register') {
         if (!fullName || !email || !password) {
@@ -235,13 +237,13 @@ export const AuthPage: React.FC<AuthPageProps> = ({
             <Sparkles className="w-3.5 h-3.5" /> ATELIER MAISON <Sparkles className="w-3.5 h-3.5" />
           </div>
           <h2 className="text-2xl sm:text-3xl font-serif font-bold text-neutral-900 dark:text-neutral-100 tracking-tight">
-            {mode === 'login' && 'Patron Portal Sign In'}
+            {mode === 'login' && (loginRole === 'admin' ? 'Maison Admin Sign In' : 'Patron Portal Sign In')}
             {mode === 'register' && 'Join Privilege Society'}
             {mode === 'verify' && 'Security Verification'}
             {mode === 'forgot' && 'Reset Account Access'}
           </h2>
           <p className="text-xs text-neutral-500 dark:text-neutral-400 mt-1">
-            {mode === 'login' && 'Enter your credentials to manage bespoke orders & private vault.'}
+            {mode === 'login' && (loginRole === 'admin' ? 'Authorized access only. Enter administrative keys & email.' : 'Enter your credentials to manage bespoke orders & private vault.')}
             {mode === 'register' && 'Unlock instant +1,000 welcome points and complimentary shipping.'}
             {mode === 'verify' && `We dispatched a 6-digit security PIN to ${email || 'your email'}.`}
             {mode === 'forgot' && 'Enter your registered email to receive a secure login link.'}
@@ -267,6 +269,7 @@ export const AuthPage: React.FC<AuthPageProps> = ({
             <button
               onClick={() => {
                 setMode('register');
+                setLoginRole('customer');
                 setErrorMessage('');
               }}
               className={`flex-1 py-2.5 text-xs font-bold uppercase tracking-wider rounded-xl transition-all cursor-pointer ${
@@ -307,9 +310,46 @@ export const AuthPage: React.FC<AuthPageProps> = ({
                 transition={{ duration: 0.25 }}
                 className="space-y-4"
               >
+                {/* Access Portal Role Selection */}
                 <div>
                   <label className="block text-xs font-bold uppercase tracking-wider text-neutral-800 dark:text-neutral-200 mb-1.5">
-                    Patron Email
+                    Access Portal
+                  </label>
+                  <div className="grid grid-cols-2 bg-neutral-100 dark:bg-neutral-950 p-1 rounded-xl border border-neutral-200 dark:border-neutral-800">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setLoginRole('customer');
+                        setEmail('');
+                      }}
+                      className={`py-2 text-[10px] font-bold uppercase tracking-wider rounded-lg transition-all cursor-pointer ${
+                        loginRole === 'customer'
+                          ? 'bg-neutral-900 text-white dark:bg-neutral-100 dark:text-neutral-950 shadow-xs'
+                          : 'text-neutral-500 hover:text-neutral-800 dark:hover:text-neutral-200'
+                      }`}
+                    >
+                      Customer Patron
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setLoginRole('admin');
+                        setEmail('admin@atelier.house');
+                      }}
+                      className={`py-2 text-[10px] font-bold uppercase tracking-wider rounded-lg transition-all cursor-pointer ${
+                        loginRole === 'admin'
+                          ? 'bg-[#C5A059] text-neutral-950 shadow-xs'
+                          : 'text-neutral-500 hover:text-neutral-800 dark:hover:text-neutral-200'
+                      }`}
+                    >
+                      Maison Admin
+                    </button>
+                  </div>
+                </div>
+
+                <div>
+                  <label className="block text-xs font-bold uppercase tracking-wider text-neutral-800 dark:text-neutral-200 mb-1.5">
+                    {loginRole === 'admin' ? 'Admin Staff Email' : 'Patron Email'}
                   </label>
                   <div className="relative">
                     <input
@@ -317,7 +357,7 @@ export const AuthPage: React.FC<AuthPageProps> = ({
                       required
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
-                      placeholder="alexander.wright@atelier.house"
+                      placeholder={loginRole === 'admin' ? 'admin@atelier.house' : 'alexander.wright@atelier.house'}
                       className="w-full pl-10 pr-4 py-3 bg-white/90 dark:bg-neutral-800/90 border border-neutral-300 dark:border-neutral-700 rounded-xl text-xs text-neutral-900 dark:text-neutral-100 outline-none focus:border-[#C5A059] focus:ring-2 focus:ring-[#C5A059]/20 transition-all shadow-xs"
                     />
                     <Mail className="w-4 h-4 text-neutral-400 absolute left-3.5 top-3.5" />

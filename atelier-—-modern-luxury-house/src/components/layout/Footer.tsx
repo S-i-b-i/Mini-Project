@@ -155,6 +155,14 @@ export const Footer: React.FC = () => {
               Client Concierge
             </h4>
             <ul className="space-y-2.5 text-neutral-400">
+              <li>
+                <button 
+                  onClick={() => navigateTo('ai-scan')} 
+                  className="hover:text-white font-semibold text-[#C5A059] transition-colors flex items-center gap-1 cursor-pointer"
+                >
+                  ✦ AI Style Scanner
+                </button>
+              </li>
               <li><button onClick={() => navigateTo('support')} className="hover:text-white transition-colors">Track Your Courier</button></li>
               <li><button onClick={() => navigateTo('support')} className="hover:text-white transition-colors">White-Glove Returns</button></li>
               <li><button onClick={() => navigateTo('support')} className="hover:text-white transition-colors">Complimentary Alterations</button></li>

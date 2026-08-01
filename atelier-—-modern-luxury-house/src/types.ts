@@ -172,6 +172,7 @@ export interface UserProfile {
   addresses: UserAddress[];
   paymentMethods: SavedPaymentMethod[];
   notifications: NotificationItem[];
+  role?: 'customer' | 'admin';
 }
 
 export type ActiveView = 
@@ -185,6 +186,7 @@ export type ActiveView =
   | 'notifications' 
   | 'support'
   | 'auth'
-  | 'admin';
+  | 'admin'
+  | 'ai-scan';
 
 export type AuthMode = 'login' | 'register' | 'forgot' | 'verify' | 'welcome';

@@ -587,6 +587,7 @@ export const INITIAL_USER: UserProfile = {
   tier: 'Black Haute Couture',
   points: 14850,
   joinedDate: 'October 2024',
+  role: 'customer',
   orders: [
     {
       id: 'ATL-90231',

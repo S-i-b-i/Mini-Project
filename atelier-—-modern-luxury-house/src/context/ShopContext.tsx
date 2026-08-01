@@ -77,7 +77,7 @@ interface ShopContextType {
   user: UserProfile | null;
   setUser: React.Dispatch<React.SetStateAction<UserProfile | null>>;
   isLoggedIn: boolean;
-  login: (email: string) => void;
+  login: (email: string, role?: 'customer' | 'admin') => void;
   logout: () => void;
   addOrderToUserHistory: (order: Order) => void;
   updateUserProfile: (data: Partial<UserProfile>) => void;
@@ -507,14 +507,20 @@ export const ShopProvider: React.FC<{ children: React.ReactNode }> = ({ children
   };
 
   // User
-  const login = (email: string) => {
+  const login = (email: string, role: 'customer' | 'admin' = 'customer') => {
     setUser({
       ...INITIAL_USER,
       email,
-      name: email.split('@')[0].replace('.', ' ')
+      role,
+      name: email.split('@')[0].replace('.', ' '),
+      tier: role === 'admin' ? 'Black Haute Couture' : 'ATELIER Club'
     });
     setAuthModalOpen(false);
-    showToast('Welcome Back', 'You are now signed into your ATELIER account.', 'gold');
+    if (role === 'admin') {
+      showToast('Welcome, Administrator', 'Maison Admin Console access has been authorized.', 'gold');
+    } else {
+      showToast('Welcome Back', 'You are now signed into your ATELIER account.', 'gold');
+    }
   };
 
   const logout = () => {

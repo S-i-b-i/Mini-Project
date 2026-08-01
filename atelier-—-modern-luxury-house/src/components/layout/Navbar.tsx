@@ -12,7 +12,8 @@ import {
   ArrowRight,
   LogOut,
   LayoutDashboard,
-  ShieldCheck
+  ShieldCheck,
+  Sparkles
 } from 'lucide-react';
 import { useShop } from '../../context/ShopContext';
 import { CategoryId } from '../../types';
@@ -133,7 +134,7 @@ export const Navbar: React.FC = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-12 md:h-14 flex items-center justify-between">
         
         {/* Left Section: Mobile Menu Toggle & Luxury Brand Logo */}
-        <div className="flex items-center gap-3 sm:gap-4 shrink-0">
+        <div className="flex items-center gap-3 sm:gap-4 shrink-0 lg:flex-1">
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             className="lg:hidden h-10 w-10 flex items-center justify-center text-neutral-900 dark:text-neutral-100 hover:text-[#C5A059] dark:hover:text-[#D4AF37] rounded-full hover:bg-neutral-200/60 dark:hover:bg-neutral-800/60 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059] cursor-pointer"
@@ -192,7 +193,7 @@ export const Navbar: React.FC = () => {
         {/* Center Section: Desktop Navigation Links */}
         <nav 
           aria-label="Primary navigation"
-          className="hidden lg:flex items-center justify-center gap-6 xl:gap-8 h-full"
+          className="hidden lg:flex items-center justify-center gap-3 xl:gap-5 h-full flex-none"
         >
           {/* ALL CREATIONS - Guaranteed Single Line */}
           <button
@@ -200,7 +201,7 @@ export const Navbar: React.FC = () => {
               updateFilter('category', 'all');
               navigateTo('shop');
             }}
-            className={`whitespace-nowrap inline-flex items-center h-10 px-2 text-xs font-semibold uppercase tracking-[0.18em] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059] rounded-sm cursor-pointer ${
+            className={`whitespace-nowrap inline-flex items-center h-10 px-1.5 text-xs font-semibold uppercase tracking-[0.12em] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059] rounded-sm cursor-pointer ${
               isAllCreationsActive
                 ? 'text-[#C5A059] dark:text-[#D4AF37] font-bold border-b-2 border-[#C5A059] dark:border-[#D4AF37]' 
                 : 'text-neutral-900 dark:text-neutral-100 hover:text-[#C5A059] dark:hover:text-[#D4AF37]'
@@ -221,7 +222,7 @@ export const Navbar: React.FC = () => {
                 <button
                   onClick={() => handleCategoryClick(item.id)}
                   aria-expanded={activeMegaMenu === item.id}
-                  className={`whitespace-nowrap inline-flex items-center gap-1.5 h-10 px-2 text-xs font-semibold uppercase tracking-[0.18em] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059] rounded-sm cursor-pointer ${
+                  className={`whitespace-nowrap inline-flex items-center gap-1 h-10 px-1.5 text-xs font-semibold uppercase tracking-[0.12em] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059] rounded-sm cursor-pointer ${
                     isCategoryActive 
                       ? 'text-[#C5A059] dark:text-[#D4AF37] font-bold border-b-2 border-[#C5A059] dark:border-[#D4AF37]' 
                       : 'text-neutral-900 dark:text-neutral-100 hover:text-[#C5A059] dark:hover:text-[#D4AF37]'
@@ -237,7 +238,7 @@ export const Navbar: React.FC = () => {
           {/* Concierge Support Link */}
           <button
             onClick={() => navigateTo('support')}
-            className={`whitespace-nowrap inline-flex items-center h-10 px-2 text-xs font-semibold uppercase tracking-[0.18em] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059] rounded-sm cursor-pointer ${
+            className={`whitespace-nowrap inline-flex items-center h-10 px-1.5 text-xs font-semibold uppercase tracking-[0.12em] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059] rounded-sm cursor-pointer ${
               isConciergeActive 
                 ? 'text-[#C5A059] dark:text-[#D4AF37] font-bold border-b-2 border-[#C5A059] dark:border-[#D4AF37]' 
                 : 'text-neutral-900 dark:text-neutral-100 hover:text-[#C5A059] dark:hover:text-[#D4AF37]'
@@ -246,22 +247,37 @@ export const Navbar: React.FC = () => {
             Concierge
           </button>
 
-          {/* Admin Dashboard Link */}
+          {/* AI Scan Link */}
           <button
-            onClick={() => navigateTo('admin')}
-            className={`whitespace-nowrap inline-flex items-center gap-1.5 h-10 px-2 text-xs font-bold uppercase tracking-[0.18em] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059] rounded-sm cursor-pointer ${
-              activeView === 'admin' 
-                ? 'text-[#C5A059] dark:text-[#D4AF37] border-b-2 border-[#C5A059] dark:border-[#D4AF37]' 
-                : 'text-amber-600 dark:text-amber-400 hover:text-[#C5A059] dark:hover:text-[#D4AF37]'
+            onClick={() => navigateTo('ai-scan')}
+            className={`whitespace-nowrap inline-flex items-center gap-1 h-10 px-1.5 text-xs font-semibold uppercase tracking-[0.12em] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059] rounded-sm cursor-pointer ${
+              activeView === 'ai-scan' 
+                ? 'text-[#C5A059] dark:text-[#D4AF37] font-bold border-b-2 border-[#C5A059] dark:border-[#D4AF37]' 
+                : 'text-neutral-900 dark:text-neutral-100 hover:text-[#C5A059] dark:hover:text-[#D4AF37]'
             }`}
           >
-            <ShieldCheck className="w-3.5 h-3.5 text-[#C5A059]" />
-            <span>Admin</span>
+            <Sparkles className="w-3.5 h-3.5 text-[#C5A059] dark:text-[#D4AF37]" />
+            <span>AI Scan</span>
           </button>
+
+          {/* Admin Dashboard Link */}
+          {user?.role === 'admin' && (
+            <button
+              onClick={() => navigateTo('admin')}
+              className={`whitespace-nowrap inline-flex items-center gap-1 h-10 px-1.5 text-xs font-bold uppercase tracking-[0.12em] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A059] rounded-sm cursor-pointer ${
+                activeView === 'admin' 
+                  ? 'text-[#C5A059] dark:text-[#D4AF37] border-b-2 border-[#C5A059] dark:border-[#D4AF37]' 
+                  : 'text-amber-600 dark:text-amber-400 hover:text-[#C5A059] dark:hover:text-[#D4AF37]'
+              }`}
+            >
+              <ShieldCheck className="w-3.5 h-3.5 text-[#C5A059]" />
+              <span>Admin</span>
+            </button>
+          )}
         </nav>
 
         {/* Right Section: Standardized Controls (Search, Notification, Wishlist, Cart, Profile) */}
-        <div className="flex items-center justify-end gap-1.5 sm:gap-2 shrink-0">
+        <div className="flex items-center justify-end gap-2.5 sm:gap-3.5 shrink-0 lg:flex-1">
           
           {/* 1. Search Trigger */}
           <button
@@ -379,15 +395,17 @@ export const Navbar: React.FC = () => {
                     <LayoutDashboard className="w-4 h-4 text-[#C5A059]" /> Dashboard & Orders
                   </button>
 
-                  <button
-                    onClick={() => {
-                      navigateTo('admin');
-                      setUserDropdown(false);
-                    }}
-                    className="w-full text-left px-3 py-2.5 text-xs font-semibold text-amber-700 dark:text-amber-400 hover:bg-amber-50 dark:hover:bg-amber-950/40 rounded-lg flex items-center gap-2.5 transition-colors cursor-pointer"
-                  >
-                    <ShieldCheck className="w-4 h-4 text-[#C5A059]" /> Admin Console
-                  </button>
+                  {user?.role === 'admin' && (
+                    <button
+                      onClick={() => {
+                        navigateTo('admin');
+                        setUserDropdown(false);
+                      }}
+                      className="w-full text-left px-3 py-2.5 text-xs font-semibold text-amber-700 dark:text-amber-400 hover:bg-amber-50 dark:hover:bg-amber-950/40 rounded-lg flex items-center gap-2.5 transition-colors cursor-pointer"
+                    >
+                      <ShieldCheck className="w-4 h-4 text-[#C5A059]" /> Admin Console
+                    </button>
+                  )}
 
                   <button
                     onClick={() => {
@@ -616,6 +634,21 @@ export const Navbar: React.FC = () => {
                   }`}
                 >
                   Concierge Support
+                </button>
+
+                <button
+                  onClick={() => {
+                    navigateTo('ai-scan');
+                    setMobileMenuOpen(false);
+                  }}
+                  className={`w-full text-left py-2.5 text-sm font-bold uppercase tracking-wider cursor-pointer flex items-center gap-2 ${
+                    activeView === 'ai-scan'
+                      ? 'text-[#C5A059] dark:text-[#D4AF37]'
+                      : 'text-neutral-900 dark:text-neutral-100 hover:text-[#C5A059]'
+                  }`}
+                >
+                  <Sparkles className="w-4 h-4 text-[#C5A059] dark:text-[#D4AF37]" />
+                  <span>AI Style Scan</span>
                 </button>
               </div>
             </div>

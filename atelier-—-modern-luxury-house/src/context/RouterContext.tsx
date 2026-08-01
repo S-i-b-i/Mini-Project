@@ -27,6 +27,7 @@ const VIEW_TO_PATH_MAP: Record<ActiveView, string> = {
   support: '/support',
   auth: '/auth',
   admin: '/admin',
+  'ai-scan': '/ai-scan',
 };
 
 const PATH_TO_VIEW_MAP: Record<string, ActiveView> = {
@@ -42,6 +43,7 @@ const PATH_TO_VIEW_MAP: Record<string, ActiveView> = {
   '/auth': 'auth',
   '/login': 'auth',
   '/admin': 'admin',
+  '/ai-scan': 'ai-scan',
 };
 
 const RouterContext = createContext<RouterContextType | undefined>(undefined);
