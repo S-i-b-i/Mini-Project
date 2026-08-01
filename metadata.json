@@ -1,0 +1,6 @@
+{
+  "name": "AURACLUB — AI Luxury Gen Z Fashion",
+  "description": "Next-generation luxury Gen Z e-commerce platform featuring AI AURA DNA styling, interactive 3D product views, AI Outfit Builder, and liquid glass UI.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
